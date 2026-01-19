@@ -4,4 +4,6 @@ version = "0.2.0"
 edition = "2021"
 
 [dependencies]
+"msi" = "0.9.0"
+"pe_parser" = "0.7.0"
 "windows" = {version = "0.60.0", features = ["Win32_System_Registry", "Win32_System_Services"]}

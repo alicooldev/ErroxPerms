@@ -39,17 +39,3 @@ pub fn CanEditDirectory(target_directory: &str) -> bool
     }
     return false;
 }
-
-pub fn TargetPaths() -> Vec<String>
-{
-    let paths: Vec<String> = vec![
-        "C:\\Windows\\".to_string(),
-        "C:\\Program Files\\".to_string(),
-        "C:\\Program Files (x86)\\".to_string(),
-        "C:\\Users\\Default\\".to_string(),
-        "C:\\Users\\Public\\".to_string(),
-        "C:\\Microsoft Shared\\".to_string(),
-        "C:\\ProgramData\\".to_string(),
-    ];
-    return paths;
-}

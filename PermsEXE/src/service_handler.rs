@@ -55,16 +55,12 @@ pub fn GetServices() -> Vec<(String, String, String)>
                         let mut config_buffer: Vec<u8> = vec![0u8; path_buffer as usize];
                         let path_output: *mut QUERY_SERVICE_CONFIGA = config_buffer.as_mut_ptr() as *mut QUERY_SERVICE_CONFIGA;
                         // Getting the service's information
-                        match QueryServiceConfigA(service_handle, Some(path_output), path_buffer, &mut path_buffer)
+                        if let Ok(_) = QueryServiceConfigA(service_handle, Some(path_output), path_buffer, &mut path_buffer)
                         {
-                            Ok(_) => {
-                                let config: &QUERY_SERVICE_CONFIGA = &*path_output;
-                                if config.dwStartType == SERVICE_AUTO_START
-                                {
-                                    services.push((config.lpBinaryPathName.to_string().unwrap(), config.lpDisplayName.to_string().unwrap(), config.lpServiceStartName.to_string().unwrap()));
-                                }
-                            }, Err(_) => {
-                                ();
+                            let config: &QUERY_SERVICE_CONFIGA = &*path_output;
+                            if config.dwStartType == SERVICE_AUTO_START
+                            {
+                                services.push((config.lpBinaryPathName.to_string().unwrap(), config.lpDisplayName.to_string().unwrap(), config.lpServiceStartName.to_string().unwrap()));
                             }
                         }
                         _ = CloseServiceHandle(service_handle);

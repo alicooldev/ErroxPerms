@@ -6,7 +6,7 @@ use windows::{
     }, core::PCSTR
 };
 
-pub fn check_install_registry() -> bool
+pub fn CheckInstallRegistry() -> bool
 {
     unsafe
     {
@@ -55,7 +55,7 @@ pub fn check_install_registry() -> bool
     };
 }
 
-pub fn check_uac_security() -> bool
+pub fn CheckUACSecurity() -> bool
 {
     unsafe
     {
